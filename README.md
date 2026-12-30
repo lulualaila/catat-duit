@@ -1,15 +1,15 @@
 # Catat Duit
 
-Pencatat keuangan pribadi. Ketik `kopi 18rb`, lalu nominal, kategori, dan tanggalnya terisi sendiri.
+Pencatat keuangan pribadi biar engga lupa dan bingung duitnya kemana aja (kayak saya). Ketik `kopi 18rb`, lalu nominal, kategori, dan tanggalnya terisi sendiri.
 
-| Ketik | Hasil |
-|---|---|
-| `kopi 18rb` | Makan & Minum, Rp18.000, hari ini |
-| `bensin 30rb, parkir 2rb kemarin` | dua transaksi sekaligus |
-| `kos 1,5jt tgl 5` | Tempat Tinggal, tanggal 5 terakhir |
-| `gajian 5jt` | pemasukan |
-| `nabung 100rb` | pindah dari kantong utama ke Tabungan |
-| `laptop 5jt pakai tabungan` | dibayar dari kantong Tabungan |
+| Ketik                               | Hasil                                 |
+| ----------------------------------- | ------------------------------------- |
+| `kopi 18rb`                       | Makan & Minum, Rp18.000, hari ini     |
+| `bensin 30rb, parkir 2rb kemarin` | dua transaksi sekaligus               |
+| `kos 1,5jt tgl 5`                 | Tempat Tinggal, tanggal 5 terakhir    |
+| `gajian 5jt`                      | pemasukan                             |
+| `nabung 100rb`                    | pindah dari kantong utama ke Tabungan |
+| `laptop 5jt pakai tabungan`       | dibayar dari kantong Tabungan         |
 
 Uang dibagi ke beberapa **kantong** (misalnya sangu kuliah dan tabungan) dengan saldo dan target masing-masing. Saldo selalu dihitung dari catatan, dan pindah antar kantong tidak dihitung sebagai pengeluaran. Semua transaksi bisa dicari lintas bulan.
 
@@ -29,7 +29,7 @@ npm run build && npm start
 
 `npm run db:setup` juga menjalankan migrasi baru di `db/migrations`, jadi ulangi setelah memperbarui kode.
 
-Buka <http://localhost:3000>. Kalau `BASE_PATH` diisi, tambahkan ke alamatnya, dan jalankan ulang `npm run build` setiap kali nilainya berubah.
+Buka [http://localhost:3000](http://localhost:3000). Kalau `BASE_PATH` diisi, tambahkan ke alamatnya, dan jalankan ulang `npm run build` setiap kali nilainya berubah.
 
 ## Cara kategori ditebak
 
