@@ -61,7 +61,7 @@ Siapa pun bisa mendaftar, dan setiap akun hanya melihat datanya sendiri. Pemilik
 
 ## Mengganti ikon
 
-Taruh gambar persegi di `assets/ikon.png`, lalu jalankan `npm run icon`. Favicon dan ikon di layar HP dibuat dari situ.
+Taruh gambar persegi di `assets/icon.png`, lalu jalankan `npm run icon`. Favicon dan ikon di layar HP dibuat dari situ.
 
 ## Pengembangan
 
