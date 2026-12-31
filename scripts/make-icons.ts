@@ -1,14 +1,11 @@
-// Membuat semua ukuran ikon dari satu gambar: npm run icon
-// Taruh gambarnya di assets/ikon.png (atau .jpg, .jpeg, .webp). ikon.svg dipakai kalau tidak ada yang lain.
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const at = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
-const source = ["png", "jpg", "jpeg", "webp", "svg"].map((ext) => `assets/ikon.${ext}`).find((path) => existsSync(at(path)));
+const source = ["png", "jpg", "jpeg", "webp", "svg"].map((ext) => `assets/icon.${ext}`).find((path) => existsSync(at(path)));
 if (!source) throw new Error("Taruh gambarnya dulu di assets/ikon.png");
 
-// Dibuat 1024px dulu supaya SVG tetap tajam. EXIF dari foto HP ikut diluruskan.
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 const image = await sharp(at(source), { density: 300 }).rotate().ensureAlpha()
   .resize(1024, 1024, { fit: "contain", background: clear }).png().toBuffer();
