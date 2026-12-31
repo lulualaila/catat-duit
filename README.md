@@ -51,12 +51,13 @@ Parser memakai aturan, bukan LLM: hasilnya instan, gratis, bisa diuji, dan data 
 
 ## Keamanan
 
-Aplikasi ini untuk satu orang. Nama dan password dibuat saat pertama dibuka, jadi **buat akunnya sebelum membagikan alamatnya**.
+Siapa pun bisa mendaftar, dan setiap akun hanya melihat datanya sendiri. Pemilik data selalu diambil dari sesi, dan foreign key di database menolak catatan yang menunjuk kantong atau kategori milik akun lain.
 
-- Password disimpan sebagai hash scrypt. Setelah 5 kali salah, percobaan berikutnya harus menunggu semenit.
+- Password disimpan sebagai hash scrypt. Setelah 5 kali salah, percobaan berikutnya untuk akun itu harus menunggu semenit.
+- Pendaftaran dibatasi 20 akun per jam.
 - Sesi berlaku 90 hari lewat cookie `HttpOnly`; database hanya menyimpan hash tokennya. Mengganti password mengeluarkan perangkat lain.
 - Setiap halaman, aksi, dan unduhan memeriksa sesi sendiri di server.
-- Lupa password: `npm run login:reset`, lalu buat akun baru. Catatan keuangan tidak ikut terhapus.
+- Lupa password: `npm run login:reset -- nama` memberi password sementara. Catatannya tidak disentuh.
 
 ## Pengembangan
 

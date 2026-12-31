@@ -1,7 +1,6 @@
-// Menjalankan migrasi yang belum pernah jalan dan mengisi kategori bawaan. Aman diulang.
+// Menjalankan migrasi yang belum pernah jalan. Aman diulang.
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
-import { defaultCategories } from "../src/lib/default-categories.ts";
 
 const dir = new URL("../db/migrations/", import.meta.url);
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
@@ -17,13 +16,6 @@ try {
     await client.query("INSERT INTO migrations VALUES ($1)", [name]);
     await client.query("COMMIT");
     console.log(`Migrasi ${name} selesai.`);
-  }
-  for (const c of defaultCategories) {
-    await client.query(
-      `INSERT INTO categories (name, emoji, kind, keywords) VALUES ($1, $2, $3, $4)
-       ON CONFLICT (name) DO NOTHING`,
-      [c.name, c.emoji, c.kind, c.keywords],
-    );
   }
   console.log("Database siap.");
 } finally {

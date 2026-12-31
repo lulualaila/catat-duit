@@ -39,7 +39,7 @@ function AccountDialog({ name, base, onClose }: { name: string; base: string; on
   return (
     <Dialog title={`Akun ${name}`} onClose={onClose}>
       <form action={action} className="fields">
-        <input type="text" name="username" autoComplete="username" defaultValue="catat-duit" hidden readOnly />
+        <input type="text" name="username" autoComplete="username" value={name} hidden readOnly />
         <label htmlFor="a-old">Password lama</label>
         <input id="a-old" name="password" type="password" autoComplete="current-password" required />
         <label htmlFor="a-new">Password baru</label>
