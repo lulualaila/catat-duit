@@ -59,6 +59,10 @@ Siapa pun bisa mendaftar, dan setiap akun hanya melihat datanya sendiri. Pemilik
 - Setiap halaman, aksi, dan unduhan memeriksa sesi sendiri di server.
 - Lupa password: `npm run login:reset -- nama` memberi password sementara. Catatannya tidak disentuh.
 
+## Mengganti ikon
+
+Taruh gambar persegi di `assets/ikon.png`, lalu jalankan `npm run icon`. Favicon dan ikon di layar HP dibuat dari situ.
+
 ## Pengembangan
 
 `npm run dev`, `npm test`, `npm run lint`. Dibuat dengan Next.js, TypeScript, dan PostgreSQL.

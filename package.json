@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "node --test src/lib/*.test.ts",
     "db:setup": "node --env-file=.env scripts/setup-db.ts",
-    "login:reset": "node --env-file=.env scripts/reset-login.ts"
+    "login:reset": "node --env-file=.env scripts/reset-login.ts",
+    "icon": "node scripts/make-icons.ts"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
@@ -28,6 +29,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
     "typescript": "^5"
   },
   "type": "module",

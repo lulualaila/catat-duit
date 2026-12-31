@@ -16,6 +16,6 @@ export function GET() {
     display: "standalone",
     background_color: "#f4f6fb",
     theme_color: "#2546d2",
-    icons: [icon(192), icon(512), { ...icon(512), purpose: "maskable" }],
+    icons: [icon(192), icon(512), { ...icon(512), src: `${base}/icon-maskable-512.png`, purpose: "maskable" }],
   }, { headers: { "Content-Type": "application/manifest+json" } });
 }
